@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DNA Translator & Mutator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            background: #fff;
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 24px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 25px rgba(50, 110, 220, 0.18);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 18px;
+            color: #3a6ea5;
+        }
+        label, select, input[type=text] {
+            display: block;
+            margin-bottom: 14px;
+            width: 100%;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 22px;
+            background: #3a6ea5;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #234567;
+        }
+        .output {
+            margin-top: 19px;
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 14px;
+        }
+        .output span {
+            display: block;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>DNA Translator & Mutator</h2>
+    <label for="dna">Enter DNA sequence (e.g. ATG GCT TGA CCG):</label>
+    <input id="dna" type="text" value="ATG GCT TGA CCG">
+    <label for="mutation">Mutation type:</label>
+    <select id="mutation">
+        <option value="point">Point Mutation</option>
+        <option value="insertion">Insertion</option>
+        <option value="deletion">Deletion</option>
+    </select>
+    <button onclick="runMutation()">Mutate & Translate DNA</button>
+    <div class="output" id="result"></div>
+</div>
+
+<script>
+const CODON_TABLE = {
+    'ATA':'I', 'ATC':'I', 'ATT':'I', 'ATG':'M',
+    'ACA':'T', 'ACC':'T', 'ACG':'T', 'ACT':'T',
+    'AAC':'N', 'AAT':'N', 'AAA':'K', 'AAG':'K',
+    'AGC':'S', 'AGT':'S', 'AGA':'R', 'AGG':'R',
+    'CTA':'L', 'CTC':'L', 'CTG':'L', 'CTT':'L',
+    'CCA':'P', 'CCC':'P', 'CCG':'P', 'CCT':'P',
+    'CAC':'H', 'CAT':'H', 'CAA':'Q', 'CAG':'Q',
+    'CGA':'R', 'CGC':'R', 'CGG':'R', 'CGT':'R',
+    'GTA':'V', 'GTC':'V', 'GTG':'V', 'GTT':'V',
+    'GCA':'A', 'GCC':'A', 'GCG':'A', 'GCT':'A',
+    'GAC':'D', 'GAT':'D', 'GAA':'E', 'GAG':'E',
+    'GGA':'G', 'GGC':'G', 'GGG':'G', 'GGT':'G',
+    'TCA':'S', 'TCC':'S', 'TCG':'S', 'TCT':'S',
+    'TTC':'F', 'TTT':'F', 'TTA':'L', 'TTG':'L',
+    'TAC':'Y', 'TAT':'Y', 'TAA':'*', 'TAG':'*',
+    'TGC':'C', 'TGT':'C', 'TGA':'*', 'TGG':'W'
+};
+
+function translateDNA(dna_sequence) {
+    let protein = [];
+    let dna = dna_sequence.replace(/ /g, '').toUpperCase();
+    for (let i = 0; i < dna.length - 2; i += 3) {
+        let codon = dna.substring(i, i + 3);
+        let amino_acid = CODON_TABLE[codon] || '?';
+        protein.push(amino_acid);
+    }
+    return protein.join(' ');
+}
+
+function mutateDNA(dna_sequence, mutation_type="point") {
+    let dna = dna_sequence.replace(/ /g, '').toUpperCase().split('');
+    let i = Math.floor(Math.random() * dna.length);
+
+    if (mutation_type === "point") {
+        let bases = ['A', 'T', 'G', 'C'];
+        let idx = bases.indexOf(dna[i]);
+        if (idx !== -1) bases.splice(idx, 1);
+        dna[i] = bases[Math.floor(Math.random() * bases.length)];
+    } else if (mutation_type === "insertion") {
+        let bases = ['A', 'T', 'G', 'C'];
+        dna.splice(i, 0, bases[Math.floor(Math.random() * bases.length)]);
+    } else if (mutation_type === "deletion") {
+        if (dna.length > 1) { dna.splice(i, 1); }
+    }
+    return dna.join('');
+}
+
+function runMutation() {
+    let original_dna = document.getElementById('dna').value;
+    let mutation_type = document.getElementById('mutation').value;
+    let original_protein = translateDNA(original_dna);
+    let mutated_dna = mutateDNA(original_dna, mutation_type);
+    let mutated_protein = translateDNA(mutated_dna);
+
+    document.getElementById('result').innerHTML =
+        `<span><strong>Original DNA:</strong> ${original_dna}</span>` +
+        `<span><strong>Original Protein:</strong> ${original_protein}</span>` +
+        `<span><strong>Mutated DNA:</strong> ${mutated_dna}</span>` +
+        `<span><strong>Mutated Protein:</strong> ${mutated_protein}</span>`;
+}
+</script>
+</body>
+</html>
