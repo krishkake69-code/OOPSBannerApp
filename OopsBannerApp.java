@@ -1,11 +1,23 @@
 
 public class OopsBannerApp {
-
      public static void main(String[] args) {
-        System.out.println("  ***   ***  ****   **** ");
-        System.out.println(" *   * *   * *   * *     ");
-        System.out.println(" *   * *   * ****   ***  ");
-        System.out.println(" *   * *   * *         * ");
-        System.out.println("  ***   ***  *     ****  ");
+        printBanner();
     }
+
+    public static void printBanner() {
+
+        String row1 = String.join("   ", " ***** ", " ***** ", " ***** ", " ***** ");
+        String row2 = String.join("   ", "*     *", "*     *", "*     *", "*      ");
+        String row3 = String.join("   ", "*     *", "*     *", " ***** ", " ***** ");
+        String row4 = String.join("   ", "*     *", "*     *", "*      ", "      *");
+        String row5 = String.join("   ", " ***** ", " ***** ", "*      ", " ***** ");
+
+        System.out.println(row1);
+        System.out.println(row2);
+        System.out.println(row3);
+        System.out.println(row4);
+        System.out.println(row5);
+    }
+
+
 }
